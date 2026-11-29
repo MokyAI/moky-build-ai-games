@@ -38,33 +38,42 @@ When the request is really about something else, hand over to the sibling skill 
 
 ## Steps
 
-1. **Start from the template when there is no project yet.** Copy `templates/starter/` (a complete, playable canvas game with sandbox-safe storage) and build on it. With an existing project, read `references/requirements.md` and apply it.
+Paths like `scripts/moky.py` and `templates/starter/` are relative to **this skill's folder** — use the full path when the user's project lives elsewhere (e.g. `python3 ~/.claude/skills/moky-build/scripts/moky.py`).
+
+0. **Check sign-in** with `python3 scripts/moky.py whoami`. Building is local, but every Moky skill starts signed in so the game can be published straight after (moky-deploy).
+1. **Start from the template when there is no project yet.** Copy `templates/starter/` into the user's project folder (a complete, playable canvas game with sandbox-safe storage) and build on it. The starter has no build step: the project folder itself is the build output. With an existing project, read `references/requirements.md` and apply it.
 2. **Follow the five rules** — the reasons and fixes are in `references/requirements.md`:
    1. static output with `index.html` at the root (no server code);
    2. relative paths only (`./main.js`, `assets/a.png`; Vite `base: './'`);
    3. storage through `storage.js` (in-memory fallback), never bare `localStorage` / `sessionStorage` / `IndexedDB` / cookies;
    4. every dependency bundled — no CDN scripts, web fonts or analytics;
    5. zip ≤ 100 MB, unpacked ≤ 400 MB and 5,000 files.
-3. **Play it from a sub-path**, the way Moky serves it:
+3. **Play it from a sub-path**, the way Moky serves it. `BUILD` is the build output — `dist/` for bundlers, the project folder itself for the starter:
 
    ```bash
-   mkdir -p /tmp/moky-check/play && ln -sfn "$PWD/dist" /tmp/moky-check/play/my-game
+   mkdir -p /tmp/moky-check/play && ln -sfn "$(cd BUILD && pwd)" /tmp/moky-check/play/my-game
    (cd /tmp/moky-check && python3 -m http.server 8765)   # open http://127.0.0.1:8765/play/my-game/
    ```
+
+   Without a browser, at least serve it this way and confirm every file loads (HTTP 200) and the JS parses — then tell the user plainly that it still needs a real playtest.
 
 4. **Run the pre-flight check** on the build output and fix every 必须改 (must fix) item; fix the 建议改 (should fix) items unless you're sure they're harmless:
 
    ```bash
-   python3 scripts/moky.py preflight dist
+   python3 scripts/moky.py preflight BUILD
    ```
 
-5. **Prepare the listing:** a 1–30 character title, a 2–200 character intro, one category (动作 射击 跑酷 治愈 休闲 策略 解谜 竞速) and a real-gameplay cover (PNG/JPG/WebP ≤ 2 MB, 1280×720 or 900×1200).
+5. **Prepare the listing:**
+   - URL name: lowercase letter first, 3–31 characters of `a-z 0-9 -` (it becomes `clawapps.cn/play/NAME/`; same name later = update);
+   - title 1–30 characters; intro 2–200 characters;
+   - one category: 动作 action, 射击 shooter, 跑酷 runner, 治愈 cozy, 休闲 casual, 策略 strategy, 解谜 puzzle, 竞速 racing — pick the one a player would search for;
+   - a cover, **required on the first deploy**: PNG/JPG/WebP ≤ 2 MB, short side ≥ 480 px, landscape 16:9 (1280×720) or portrait 3:4 (900×1200). Use a real frame of gameplay — take a screenshot if you can render the game, otherwise ask the user for one. Don't publish a logo or placeholder as the cover.
 6. Hand over to **moky-deploy** to publish.
 
 ## Report back to the user
 
 - what you built or changed, and where the build output is;
-- the pre-flight result (copy the ✓ / ✗ / ! lines) and whether you actually played it from the sub-path;
+- the pre-flight result (copy the ✓ / ✗ / ! lines; 必须改 = must fix, 建议改 = should fix) and whether you actually played it, or only served and syntax-checked it;
 - the listing fields you prepared, and that the next step is moky-deploy.
 
 ## If something fails

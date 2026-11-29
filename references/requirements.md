@@ -54,6 +54,8 @@ Compress textures (WebP/KTX2), audio (Ogg/MP3 at 96–128 kbps) and drop source 
 - Sound starts muted or after the first tap (browsers block autoplay with sound).
 - The cover is a real frame of gameplay, not a logo.
 
+Pre-flight flags `window.open`, `alert` / `confirm` / `prompt`, camera / microphone / geolocation use, and estimates the real zip size for large builds.
+
 ## Check it
 
 ```bash

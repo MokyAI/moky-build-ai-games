@@ -13,6 +13,7 @@ const showBest = () => { const b = store.get('best', 0); bestEl.textContent = b 
 showBest();
 
 addEventListener('pointermove', (e) => { player.x = e.clientX / W; });
+addEventListener('pointerdown', (e) => { player.x = e.clientX / W; });   // a tap moves the paddle too (touch screens)
 addEventListener('keydown', (e) => { keys[e.key] = true; });
 addEventListener('keyup', (e) => { keys[e.key] = false; });
 document.getElementById('start').addEventListener('click', () => { items = []; score = 0; scoreEl.textContent = '0'; alive = true; overlay.hidden = true; last = performance.now(); requestAnimationFrame(loop); });
