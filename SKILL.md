@@ -57,7 +57,7 @@ Paths like `scripts/moky.py` and `templates/starter/` are relative to **this ski
    (cd /tmp/moky-check && python3 -m http.server 8765)   # open http://127.0.0.1:8765/play/my-game/
    ```
 
-   Without a browser, at least serve it this way and confirm every file loads (HTTP 200) and the JS parses — then tell the user plainly that it still needs a real playtest.
+   Without a browser, at least serve it this way and confirm every file loads (HTTP 200) and the JS parses — ES modules need `node --input-type=module --check < main.js` (plain `node --check` reports a false error). Then tell the user plainly that it still needs a real playtest.
 
 4. **Run the pre-flight check** on the build output and fix every 必须改 (must fix) item; fix the 建议改 (should fix) items unless you're sure they're harmless:
 
@@ -69,7 +69,7 @@ Paths like `scripts/moky.py` and `templates/starter/` are relative to **this ski
    - URL name: lowercase letter first, 3–31 characters of `a-z 0-9 -` (it becomes `clawapps.cn/play/NAME/`; same name later = update);
    - title 1–30 characters; intro 2–200 characters;
    - one category: 动作 action, 射击 shooter, 跑酷 runner, 治愈 cozy, 休闲 casual, 策略 strategy, 解谜 puzzle, 竞速 racing — pick the one a player would search for;
-   - a cover, **required on the first deploy**: PNG/JPG/WebP ≤ 2 MB, short side ≥ 480 px, landscape 16:9 (1280×720) or portrait 3:4 (900×1200). Use a real frame of gameplay — take a screenshot if you can render the game, otherwise ask the user for one. Don't publish a logo or placeholder as the cover.
+   - a cover, **required on the first deploy**: PNG/JPG/WebP ≤ 2 MB, short side ≥ 480 px, landscape 16:9 (1280×720) or portrait 3:4 (900×1200). Use a real frame of gameplay — take a screenshot if you can render the game, otherwise ask the user for one. If the user isn't around and you can't render, you may draw a cover from the game's own scene (its colours, sprites and layout), but say clearly that it's a drawn stand-in and suggest replacing it with a real screenshot by deploying again. Never publish a logo or blank placeholder.
 6. Hand over to **moky-deploy** to publish.
 
 ## Report back to the user

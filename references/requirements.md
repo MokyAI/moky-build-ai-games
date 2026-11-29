@@ -44,8 +44,12 @@ Compress textures (WebP/KTX2), audio (Ogg/MP3 at 96–128 kbps) and drop source 
 ## 6. Other things that don't work
 
 - `window.open` and links that open new windows;
-- `alert` / `confirm` / `prompt` (blocked in the sandbox) — draw your own dialogs;
-- requesting camera / microphone / geolocation.
+- requesting camera / microphone / geolocation;
+- `new Worker('worker.js')` — create workers from a Blob instead;
+- calling Moky's own `/api/` from the game, or `fetch(…, { credentials: 'include' })` (no sign-in is ever sent);
+- any single file over 100 MB.
+
+`alert` / `confirm` / `prompt` do work, but drawing your own dialogs looks better.
 
 ## 7. Make it feel good on Moky
 
@@ -54,7 +58,7 @@ Compress textures (WebP/KTX2), audio (Ogg/MP3 at 96–128 kbps) and drop source 
 - Sound starts muted or after the first tap (browsers block autoplay with sound).
 - The cover is a real frame of gameplay, not a logo.
 
-Pre-flight flags `window.open`, `alert` / `confirm` / `prompt`, camera / microphone / geolocation use, and estimates the real zip size for large builds.
+Pre-flight flags `window.open`, camera / microphone / geolocation, file-path Workers, `credentials: 'include'`, files over 100 MB, and estimates the real zip size for large builds.
 
 ## Check it
 
