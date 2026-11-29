@@ -1,0 +1,7 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0f1424; color: #fff; font: 600 16px/1.4 system-ui, sans-serif; touch-action: none; }
+canvas { display: block; width: 100vw; height: 100vh; }
+#hud { position: fixed; top: 12px; left: 16px; right: 16px; display: flex; justify-content: space-between; pointer-events: none; font-size: 20px; }
+#overlay { position: fixed; inset: 0; display: grid; place-content: center; gap: 12px; text-align: center; background: rgba(15, 20, 36, .82); }
+#overlay[hidden] { display: none; }
+#overlay h1 { margin: 0; font-size: 40px; }
+#start { justify-self: center; padding: 12px 32px; border: 0; border-radius: 999px; font: inherit; font-size: 18px; color: #2a1803; background: linear-gradient(180deg, #ffc56e, #ff9a3d); cursor: pointer; }
