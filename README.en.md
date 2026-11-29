@@ -42,7 +42,7 @@ Must-fix items block `deploy`; should-fix items don't, but the game may misbehav
 |---|---|
 | [moky-build-ai-games](https://github.com/MokyAI/moky-build-ai-games) | Build: requirements, starter template, pre-flight check |
 | [moky-deploy-ai-games-free](https://github.com/MokyAI/moky-deploy-ai-games-free) | Publish: free cloud deploy |
-| [moky-link-ai-games-free](https://github.com/MokyAI/moky-link-ai-games-free) | Publish: link a game on your own site, free |
+| [moky-release-ai-games-free](https://github.com/MokyAI/moky-release-ai-games-free) | Publish: link a game on your own site, free |
 | [moky-manage-my-games](https://github.com/MokyAI/moky-manage-my-games) | Grow: status, review, reports, updates, take-down |
 | [moky-find-ai-games](https://github.com/MokyAI/moky-find-ai-games) | Find AI games |
 | [moky-skills](https://github.com/MokyAI/moky-skills) | Every skill in one place |

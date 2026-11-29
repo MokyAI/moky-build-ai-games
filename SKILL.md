@@ -32,7 +32,7 @@ When the request is really about something else, hand over to the sibling skill 
 |---|---|---|
 | make a web game (or fix one) so it runs on Moky | moky-build | MokyAI/moky-build-ai-games |
 | host a finished game's files on Moky | moky-deploy | MokyAI/moky-deploy-ai-games-free |
-| plug a game already on their own site into Moky | moky-link | MokyAI/moky-link-ai-games-free |
+| plug a game already on their own site into Moky | moky-release | MokyAI/moky-release-ai-games-free |
 | check status, review, stats, reports; update or take down | moky-manage | MokyAI/moky-manage-my-games |
 | find games to play | moky-find | MokyAI/moky-find-ai-games |
 
@@ -80,7 +80,7 @@ Paths like `scripts/moky.py` and `templates/starter/` are relative to **this ski
 
 ## If something fails
 
-Pre-flight messages say what to change; `references/requirements.md` has the fix for each rule. If the game needs a back-end or multiplayer server, Moky's cloud deploy can't host it — suggest moky-link (the game stays on the user's own server).
+Pre-flight messages say what to change; `references/requirements.md` has the fix for each rule. If the game needs a back-end or multiplayer server, Moky's cloud deploy can't host it — suggest moky-release (the game stays on the user's own server).
 
 ## Safety
 
